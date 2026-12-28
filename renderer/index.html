@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guru Notch</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="size-normal">
+  <div class="stage">
+    <!-- KAPSUL MINI DYNAMIC ISLAND -->
+    <div id="notch-wrapper" class="notch-wrapper interactive-zone" title="Klik untuk detail · Tahan &amp; geser untuk pindah posisi">
+      <div class="notch-pill">
+        <div class="pill-clock">
+          <span class="live-dot"></span>
+          <span id="pill-time">--:--</span>
+        </div>
+
+        <span class="pill-sep"></span>
+
+        <div id="pill-prayer" class="pill-badge badge-prayer">
+          <span>🕌</span>
+          <span id="pill-prayer-text">Sholat --</span>
+        </div>
+
+        <div id="pill-class" class="pill-badge badge-class hidden">
+          <span id="pill-class-icon">📘</span>
+          <span id="pill-class-text">Kelas</span>
+        </div>
+
+        <div id="pill-todo" class="pill-badge badge-todo hidden">
+          <span>✨</span>
+          <span id="pill-todo-text" class="todo-text">Tugas</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL DETAIL (MUNCUL SAAT DIKLIK) -->
+    <div id="detail-panel" class="detail-panel interactive-zone hidden">
+      <div id="panel-header" class="panel-header" title="Tahan &amp; geser untuk memindahkan jendela">
+        <div class="brand-title">
+          <span class="brand-dot"></span>
+          <span class="brand-name">Guru Notch v2.4</span>
+        </div>
+        <div class="header-actions">
+          <button id="btn-snooze" class="icon-btn" title="Senyapkan kedip & bunyi selama 15 menit">🔕 Tunda 15m</button>
+          <button id="btn-collapse" class="icon-btn" title="Tutup ke kapsul mini (Esc)">✕</button>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="summary">Ringkasan</button>
+        <button class="tab-btn" data-tab="schedule">Jadwal</button>
+        <button class="tab-btn" data-tab="todo">To-Do</button>
+        <button class="tab-btn" data-tab="prayer">Sholat</button>
+        <button class="tab-btn" data-tab="settings">Setelan</button>
+      </div>
+
+      <div class="panel-body">
+        <!-- TAB 1: RINGKASAN -->
+        <div id="tab-summary" class="tab-pane active">
+          <div class="hero-clock-card">
+            <div>
+              <div id="hero-time" class="hero-time">--:--:--</div>
+              <div id="hero-date" class="hero-date">-</div>
+              <div id="hero-hijri" class="hero-hijri"></div>
+            </div>
+            <div style="text-align:right">
+              <div id="summary-topmost-badge" class="status-pill">🟢 On-Top Game</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="info-card emerald">
+              <div class="card-label">Sholat Berikutnya</div>
+              <div id="summary-prayer-name" class="card-value">-</div>
+              <div id="summary-prayer-sub" class="card-sub">-</div>
+            </div>
+            <div class="info-card sky">
+              <div class="card-label">Jadwal Mengajar</div>
+              <div id="summary-class-name" class="card-value">Kosong</div>
+              <div id="summary-class-sub" class="card-sub">Belum ada jadwal</div>
+            </div>
+          </div>
+
+          <div class="section-title">
+            <span>📌 To-Do Aktif</span>
+            <span id="summary-todo-count" style="color:#fcd34d;font-size:11px">0 aktif</span>
+          </div>
+
+          <div class="form-row">
+            <input id="quick-todo-input" class="input flex-1" type="text" placeholder="Tambah pengingat cepat lalu tekan Enter..." />
+            <button id="quick-todo-add" class="btn btn-amber">+ Tambah</button>
+          </div>
+
+          <div id="summary-todo-list" class="item-list"></div>
+        </div>
+
+        <!-- TAB 2: JADWAL MENGAJAR -->
+        <div id="tab-schedule" class="tab-pane">
+          <div class="day-pills" id="day-pills">
+            <button class="day-pill" data-day="1">Sen</button>
+            <button class="day-pill" data-day="2">Sel</button>
+            <button class="day-pill" data-day="3">Rab</button>
+            <button class="day-pill" data-day="4">Kam</button>
+            <button class="day-pill" data-day="5">Jum</button>
+            <button class="day-pill" data-day="6">Sab</button>
+          </div>
+
+          <div class="info-card" style="display:flex;flex-direction:column;gap:8px">
+            <div class="form-row" style="justify-content:space-between">
+              <div class="form-row">
+                <input id="sched-start" class="input w-time" type="time" value="07:30" />
+                <span style="color:#94a3b8;font-size:11.5px">s/d</span>
+                <input id="sched-end" class="input w-time" type="time" value="08:50" />
+              </div>
+              <div class="color-dots" id="sched-color-dots" title="Warna label jadwal">
+                <button type="button" class="color-dot-btn dot-sky active" data-value="sky" title="Biru Langit"></button>
+                <button type="button" class="color-dot-btn dot-emerald" data-value="emerald" title="Emerald"></button>
+                <button type="button" class="color-dot-btn dot-violet" data-value="violet" title="Violet"></button>
+                <button type="button" class="color-dot-btn dot-amber" data-value="amber" title="Amber"></button>
+                <button type="button" class="color-dot-btn dot-rose" data-value="rose" title="Rose"></button>
+              </div>
+            </div>
+            <div class="form-row">
+              <input id="sched-class" class="input" style="width:105px" type="text" placeholder="Kelas (7.1)" />
+              <input id="sched-subject" class="input flex-1" type="text" placeholder="Mapel / Catatan (mis. IPS)" />
+              <button id="sched-add-btn" class="btn">+ Simpan</button>
+            </div>
+          </div>
+
+          <div id="schedule-list" class="item-list"></div>
+        </div>
+
+        <!-- TAB 3: TO-DO LIST -->
+        <div id="tab-todo" class="tab-pane">
+          <div class="info-card" style="display:flex;flex-direction:column;gap:8px">
+            <div class="form-row">
+              <input id="todo-title" class="input flex-1" type="text" placeholder="Tulis to-do list yang perlu diingat..." />
+            </div>
+            <div class="form-row" style="justify-content:space-between;flex-wrap:wrap">
+              <div class="color-dots" id="todo-color-dots" title="Prioritas warna">
+                <button type="button" class="color-dot-btn dot-amber active" data-value="amber" title="Penting (Amber)"></button>
+                <button type="button" class="color-dot-btn dot-rose" data-value="rose" title="Mendesak (Rose)"></button>
+                <button type="button" class="color-dot-btn dot-violet" data-value="violet" title="Rutin (Violet)"></button>
+                <button type="button" class="color-dot-btn dot-cyan" data-value="cyan" title="Info (Cyan)"></button>
+              </div>
+              <input id="todo-time" class="input w-time" type="time" title="Jam pengingat (opsional)" />
+              <label style="display:flex;align-items:center;gap:4px;font-size:11px;color:#cbd5e1;cursor:pointer">
+                <input id="todo-blink" type="checkbox" class="checkbox" checked />
+                Kedip
+              </label>
+              <button id="todo-add-btn" class="btn btn-amber">+ Tambah</button>
+            </div>
+          </div>
+
+          <div class="section-title">
+            <span>Daftar Tugas</span>
+            <button id="todo-clear-done" class="btn btn-ghost btn-sm">Hapus yang Selesai</button>
+          </div>
+
+          <div id="todo-list" class="item-list"></div>
+        </div>
+
+        <!-- TAB 4: WAKTU SHOLAT OFFLINE -->
+        <div id="tab-prayer" class="tab-pane">
+          <div class="info-card" style="display:flex;flex-direction:column;gap:8px">
+            <div class="form-row">
+              <input id="prayer-city" class="input flex-1" type="text" placeholder="Nama Kota (mis. Tangerang Selatan)" />
+              <button id="prayer-sync-btn" class="btn btn-emerald">🔄 Ambil 1 Bulan</button>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+              <span id="prayer-cache-status" class="status-pill warn">Belum sinkron internet</span>
+              <span style="font-size:10.5px;color:#94a3b8">Kemenag RI</span>
+            </div>
+          </div>
+
+          <div id="prayer-grid" class="prayer-list"></div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-title">Koreksi Waktu Sholat (± Menit)</span>
+              <span class="setting-desc">Geser jika selisih tipis dengan masjid setempat</span>
+            </div>
+            <div class="form-row">
+              <button id="offset-minus" class="btn btn-ghost btn-sm">-1</button>
+              <span id="offset-val" style="min-width:34px;text-align:center;font-size:12px;font-weight:700">0m</span>
+              <button id="offset-plus" class="btn btn-ghost btn-sm">+1</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: SETELAN -->
+        <div id="tab-settings" class="tab-pane">
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-title">Ukuran Kapsul</span>
+              <span class="setting-desc">Tinggi kapsul (30 / 36 / 42 px)</span>
+            </div>
+            <div class="seg-group" id="seg-size">
+              <button type="button" class="seg-btn" data-value="mini">Mini</button>
+              <button type="button" class="seg-btn active" data-value="normal">Ringkas</button>
+              <button type="button" class="seg-btn" data-value="comfy">Nyaman</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-title">Mode Tampilan Jendela</span>
+              <span class="setting-desc">Gunakan Solid bila transparan blank</span>
+            </div>
+            <div class="seg-group" id="seg-window-mode">
+              <button type="button" class="seg-btn active" data-value="transparent">Transparan</button>
+              <button type="button" class="seg-btn" data-value="solid">Solid</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-title">Mode Game (Topmost Agresif)</span>
+              <span class="setting-desc">Terbaik pada Borderless Fullscreen</span>
+            </div>
+            <input id="set-topmost" type="checkbox" class="checkbox" checked />
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-title">Kunci Posisi Notch</span>
+              <span class="setting-desc">Matikan geser agar tidak pindah tanpa sengaja</span>
+            </div>
+            <input id="set-lock-pos" type="checkbox" class="checkbox" />
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-title">Gaya Kedip Warna-Warni</span>
+              <span class="setting-desc">Efek border gradasi saat ada pengingat</span>
+            </div>
+            <div class="seg-group" id="seg-blink-style">
+              <button type="button" class="seg-btn active" data-value="elegant">Elegan</button>
+              <button type="button" class="seg-btn" data-value="bright">Terang</button>
+              <button type="button" class="seg-btn" data-value="off">Mati</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-title">Tampilkan Detik di Jam</span>
+              <span class="setting-desc">Format JJ:MM:DD pada kapsul</span>
+            </div>
+            <input id="set-seconds" type="checkbox" class="checkbox" />
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-title">Pengingat Sebelum Mulai</span>
+              <span class="setting-desc">Mulai berkedip & berbunyi sebelumnya</span>
+            </div>
+            <div class="seg-group" id="seg-lead-min">
+              <button type="button" class="seg-btn" data-value="5">5m</button>
+              <button type="button" class="seg-btn active" data-value="10">10m</button>
+              <button type="button" class="seg-btn" data-value="15">15m</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-title">Ulangi Bunyi To-Do</span>
+              <span class="setting-desc">Pengingat berkala jika belum selesai</span>
+            </div>
+            <div class="seg-group" id="seg-todo-audio">
+              <button type="button" class="seg-btn" data-value="0">Off</button>
+              <button type="button" class="seg-btn" data-value="15">15m</button>
+              <button type="button" class="seg-btn active" data-value="30">30m</button>
+              <button type="button" class="seg-btn" data-value="60">60m</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-title">Volume Audio Notifikasi</span>
+              <span class="setting-desc">Chime offline tanpa file eksternal</span>
+            </div>
+            <div class="form-row">
+              <input id="set-volume" type="range" min="0" max="100" value="65" style="width:82px;accent-color:#38bdf8" />
+              <button id="btn-test-alert" class="btn btn-amber btn-sm">🔔 Tes</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-title">Mulai Bersama Windows</span>
+              <span class="setting-desc">Membuat shortcut otomatis di Startup</span>
+            </div>
+            <input id="set-autostart" type="checkbox" class="checkbox" />
+          </div>
+
+          <div class="form-row" style="justify-content:space-between;margin-top:2px">
+            <div class="form-row">
+              <button id="btn-open-log" class="btn btn-ghost btn-sm">📄 Log</button>
+              <button id="btn-reset-pos" class="btn btn-ghost btn-sm">⌖ Reset Posisi</button>
+            </div>
+            <div class="form-row">
+              <button id="btn-hide-tray" class="btn btn-ghost btn-sm">Tray</button>
+              <button id="btn-quit" class="btn btn-danger btn-sm">Keluar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Tersimpan</div>
+  <script src="app.js"></script>
+</body>
+</html>

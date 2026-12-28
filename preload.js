@@ -1,0 +1,31 @@
+const { contextBridge, ipcRenderer } = require('electron');
+
+contextBridge.exposeInMainWorld('guruNotchAPI', {
+  setIgnoreMouse: (ignore) => ipcRenderer.send('set-ignore-mouse', ignore),
+  setExpanded: (expanded) => ipcRenderer.send('set-expanded', expanded),
+  setTopmostAggressive: (enabled) => ipcRenderer.send('set-topmost-aggressive', enabled),
+  setWindowMode: (mode) => ipcRenderer.send('set-window-mode', mode),
+  getWindowMode: () => ipcRenderer.invoke('get-window-mode'),
+  startDrag: () => ipcRenderer.send('drag-start'),
+  updateDrag: () => ipcRenderer.send('drag-move'),
+  endDrag: () => ipcRenderer.send('drag-end'),
+  setLockPosition: (locked) => ipcRenderer.send('set-lock-position', locked),
+  loadData: () => ipcRenderer.invoke('load-data'),
+  saveData: (data) => ipcRenderer.invoke('save-data', data),
+  fetchPrayerMonth: (city, year, month) => ipcRenderer.invoke('fetch-prayer-month', { city, year, month }),
+  getAutoStart: () => ipcRenderer.invoke('get-autostart'),
+  setAutoStart: (enabled) => ipcRenderer.invoke('set-autostart', enabled),
+  openLog: () => ipcRenderer.send('open-log'),
+  resetPosition: () => ipcRenderer.send('reset-position'),
+  hideApp: () => ipcRenderer.send('hide-app'),
+  quitApp: () => ipcRenderer.send('quit-app'),
+  onToggleExpand: (cb) => ipcRenderer.on('toggle-expand', () => cb()),
+  onForceCollapse: (cb) => ipcRenderer.on('force-collapse', () => cb()),
+  onTopmostChanged: (cb) => ipcRenderer.on('topmost-changed', (_e, val) => cb(val)),
+  onAutoStartChanged: (cb) => ipcRenderer.on('autostart-changed', (_e, val) => cb(val)),
+  onWindowModeChanged: (cb) => ipcRenderer.on('window-mode-changed', (_e, val) => cb(val)),
+  onPositionChanged: (cb) => ipcRenderer.on('position-changed', (_e, pos) => cb(pos)),
+  onLockPositionChanged: (cb) => ipcRenderer.on('lock-position-changed', (_e, val) => cb(val)),
+  onDragCancelled: (cb) => ipcRenderer.on('drag-cancelled', () => cb()),
+  onPingVisible: (cb) => ipcRenderer.on('ping-visible', () => cb())
+});
